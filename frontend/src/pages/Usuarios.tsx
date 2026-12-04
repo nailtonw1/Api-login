@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { listarUsuarios } from "../services/api";
+import { listarUsuarios, excluirUsuario } from "../services/api";
 import type { Usuario } from "../services/api";
 
 export default function Usuarios() {
@@ -10,6 +10,8 @@ export default function Usuarios() {
     const [usuarios, setUsuarios] = useState<Usuario[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
+    const [excluindo, setExcluindo] = useState(false);
+    const [erroExclusao, setErroExclusao] = useState("");
 
     useEffect(() => {
 
@@ -41,6 +43,76 @@ export default function Usuarios() {
         navigate("/login", { replace: true });
     }
 
+    function obterIdUsuario(): number | null {
+
+        const token = localStorage.getItem("token");
+
+        if (!token) return null;
+
+        try {
+            const parte = token.split(".")[1]
+                .replace(/-/g, "+")
+                .replace(/_/g, "/");
+
+            const payload = JSON.parse(atob(parte));
+            const id = Number(payload.sub);
+
+            return Number.isSafeInteger(id) && id > 0
+                ? id
+                : null;
+
+        } catch {
+            return null;
+        }
+    }
+
+    async function excluirConta() {
+
+        const id = obterIdUsuario();
+
+        if (id === null) {
+            sair();
+            return;
+        }
+
+        const confirmar = window.confirm(
+            "Tem certeza de que deseja excluir sua conta? " +
+            "Esta ação é permanente e não poderá ser desfeita."
+        );
+
+        if (!confirmar) return;
+
+        setExcluindo(true);
+        setErroExclusao("");
+
+        try {
+
+            await excluirUsuario(id);
+
+            localStorage.removeItem("token");
+
+            navigate("/login", {
+                replace: true,
+                state: {
+                    msg: "Sua conta foi excluída com sucesso!"
+                }
+            });
+
+        } catch (e) {
+
+            setErroExclusao(
+                e instanceof TypeError
+                    ? "Não foi possível conectar ao servidor."
+                    : e instanceof Error
+                        ? e.message
+                        : "Não foi possível excluir a conta."
+            );
+
+        } finally {
+            setExcluindo(false);
+        }
+    }
+
     return (
         <main className="usuarios-pagina">
 
@@ -56,6 +128,7 @@ export default function Usuarios() {
                 <button
                     className="btn-sair"
                     onClick={sair}
+                    disabled={excluindo}
                 >
                     Sair da conta
                 </button>
@@ -112,6 +185,35 @@ export default function Usuarios() {
 
                     </div>
                 )}
+
+            </section>
+
+            <section className="usuarios-card conta-configuracoes">
+
+                <span className="tag">MINHA CONTA</span>
+
+                <h2>Gerenciar conta</h2>
+
+                <p className="subtitulo">
+                    Você pode excluir permanentemente sua conta
+                    e seus dados cadastrados no sistema.
+                </p>
+
+                {erroExclusao && (
+                    <p className="erro-geral" role="alert">
+                        {erroExclusao}
+                    </p>
+                )}
+
+                <button
+                    className="btn-excluir"
+                    onClick={excluirConta}
+                    disabled={excluindo}
+                >
+                    {excluindo
+                        ? "Excluindo conta..."
+                        : "Excluir minha conta"}
+                </button>
 
             </section>
 

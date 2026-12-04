@@ -1,7 +1,3 @@
-/* =========================================
-   API LOGIN - CONFIGURACOES DE TEMA
-========================================= */
-
 :root {
     font-family: "Segoe UI", Arial, sans-serif;
 
@@ -35,10 +31,6 @@
 
     color-scheme: light;
 }
-
-/* =========================================
-   CONFIGURACOES GERAIS
-========================================= */
 
 * {
     box-sizing: border-box;
@@ -87,10 +79,6 @@ p {
     margin-top: 0;
 }
 
-/* =========================================
-   BOTAO DE ALTERAR TEMA
-========================================= */
-
 .btn-tema {
     position: fixed;
     top: 20px;
@@ -115,19 +103,11 @@ p {
     color: var(--link);
 }
 
-/* =========================================
-   LAYOUT LOGIN E CADASTRO
-========================================= */
-
 .auth-layout {
     display: grid;
     grid-template-columns: 42% 58%;
     min-height: 100vh;
 }
-
-/* =========================================
-   PAINEL VERDE LATERAL
-========================================= */
 
 .painel-marca {
     display: flex;
@@ -185,10 +165,6 @@ p {
     color: #4ade80;
 }
 
-/* =========================================
-   PAINEL DO FORMULARIO
-========================================= */
-
 .painel-formulario {
     display: flex;
     align-items: center;
@@ -234,10 +210,6 @@ p {
     line-height: 1.6;
     margin-bottom: 28px;
 }
-
-/* =========================================
-   CAMPOS DO FORMULARIO
-========================================= */
 
 .campo {
     display: flex;
@@ -299,10 +271,6 @@ p {
         0 0 0 3px rgba(239, 68, 68, 0.12);
 }
 
-/* =========================================
-   MENSAGENS DE ERRO
-========================================= */
-
 .msg-erro {
     margin: 0;
     color: var(--erro);
@@ -335,10 +303,6 @@ p {
     margin-bottom: 18px;
 }
 
-/* =========================================
-   MOSTRAR SENHA
-========================================= */
-
 .mostrar-senha {
     display: flex;
     align-items: center;
@@ -359,10 +323,6 @@ p {
     accent-color: var(--verde);
     cursor: pointer;
 }
-
-/* =========================================
-   BOTAO PRINCIPAL
-========================================= */
 
 .btn-principal {
     display: flex;
@@ -403,10 +363,6 @@ p {
     cursor: not-allowed;
 }
 
-/* =========================================
-   LINKS LOGIN E CADASTRO
-========================================= */
-
 .link-conta {
     margin-top: 26px;
     margin-bottom: 0;
@@ -421,10 +377,6 @@ p {
     font-weight: 600;
 }
 
-/* =========================================
-   TELA DE CADASTRO
-========================================= */
-
 .cadastro-card {
     max-width: 650px;
 }
@@ -434,10 +386,6 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 18px;
 }
-
-/* =========================================
-   PAGINA CENTRAL E ERRO 404
-========================================= */
 
 .pagina-central {
     display: flex;
@@ -455,10 +403,6 @@ p {
 .pagina-central .btn-principal {
     margin-top: 24px;
 }
-
-/* =========================================
-   AREA DE USUARIOS
-========================================= */
 
 .usuarios-pagina {
     max-width: 1200px;
@@ -502,10 +446,6 @@ p {
     font-size: 25px;
 }
 
-/* =========================================
-   BOTAO SAIR
-========================================= */
-
 .btn-sair {
     padding: 12px 24px;
 
@@ -526,10 +466,6 @@ p {
     background: var(--verde);
     color: #07150c;
 }
-
-/* =========================================
-   TABELA DE USUARIOS
-========================================= */
 
 .tabela-container {
     overflow-x: auto;
@@ -587,10 +523,6 @@ p {
     color: #ffffff;
 }
 
-/* =========================================
-   RODAPE
-========================================= */
-
 .usuarios-footer {
     text-align: center;
     color: var(--texto-secundario);
@@ -599,19 +531,11 @@ p {
     margin-top: 40px;
 }
 
-/* =========================================
-   ACESSIBILIDADE
-========================================= */
-
 button:focus-visible,
 a:focus-visible {
     outline: 2px solid var(--verde);
     outline-offset: 4px;
 }
-
-/* =========================================
-   RESPONSIVIDADE - TABLETS
-========================================= */
 
 @media (max-width: 1000px) {
     .auth-layout {
@@ -630,10 +554,6 @@ a:focus-visible {
         padding: 80px 24px 32px;
     }
 }
-
-/* =========================================
-   RESPONSIVIDADE - CELULARES
-========================================= */
 
 @media (max-width: 768px) {
     .auth-layout {
@@ -696,5 +616,46 @@ a:focus-visible {
 
     .auth-card h2 {
         font-size: 24px;
+    }
+}
+
+.conta-configuracoes {
+    margin-top: 24px;
+}
+
+.conta-configuracoes .subtitulo {
+    margin-bottom: 20px;
+}
+
+.btn-excluir {
+    padding: 12px 24px;
+    min-height: 46px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-excluir:hover:not(:disabled) {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+.btn-excluir:focus-visible {
+    outline-color: var(--erro);
+}
+
+.btn-excluir:disabled,
+.btn-sair:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+    .btn-excluir {
+        width: 100%;
     }
 }

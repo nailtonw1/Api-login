@@ -35,6 +35,14 @@ export async function criar(req, res) {
         });
     }
 
+    const cpfLimpo = cpf.replace(/\D/g, "");
+
+    if (cpfLimpo.length !== 11) {
+        return res.status(400).json({
+            erro: "O CPF deve conter 11 números"
+        });
+    }
+
     try {
         const existente = await usuarioRepository.buscarPorEmail(email);
 
@@ -50,7 +58,7 @@ export async function criar(req, res) {
             nome,
             email,
             senhaHash,
-            cpf: cpf.replace(/\D/g, "")
+            cpf: cpfLimpo
         });
 
         return res.status(201).json(usuario);
@@ -71,6 +79,15 @@ export async function criar(req, res) {
 }
 
 export async function atualizar(req, res) {
+    const idAutenticado = String(req.usuario?.sub);
+    const idSolicitado = String(req.params.id);
+
+    if (idAutenticado !== idSolicitado) {
+        return res.status(403).json({
+            erro: "Você só pode alterar sua própria conta"
+        });
+    }
+
     const { nome } = req.body ?? {};
 
     if (typeof nome !== "string" || !nome.trim()) {
@@ -100,13 +117,33 @@ export async function atualizar(req, res) {
 }
 
 export async function remover(req, res) {
-    const removido = await usuarioRepository.remover(req.params.id);
+    const idAutenticado = String(req.usuario?.sub);
+    const idSolicitado = String(req.params.id);
 
-    if (!removido) {
-        return res.status(404).json({
-            erro: "Usuário não encontrado"
+    if (idAutenticado !== idSolicitado) {
+        return res.status(403).json({
+            erro: "Você só pode excluir sua própria conta"
         });
     }
 
-    return res.sendStatus(204);
+    try {
+        const removido = await usuarioRepository.remover(
+            req.params.id
+        );
+
+        if (!removido) {
+            return res.status(404).json({
+                erro: "Usuário não encontrado"
+            });
+        }
+
+        return res.sendStatus(204);
+
+    } catch (erro) {
+        console.error(erro);
+
+        return res.status(500).json({
+            erro: "Erro interno do servidor"
+        });
+    }
 }
