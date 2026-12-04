@@ -1,5 +1,7 @@
 import mysql from "mysql2/promise";
 
+const usarTLS = process.env.DB_SSL?.trim() === "true";
+
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),
@@ -8,12 +10,18 @@ const pool = mysql.createPool({
     database: process.env.DB_NAME,
     connectionLimit: 10,
 
-    ssl: process.env.DB_SSL === "true"
+    ssl: usarTLS
         ? {
+            minVersion: "TLSv1.2",
             rejectUnauthorized: true,
-            ca: process.env.DB_SSL_CA
+            ca: Buffer.from(
+                process.env.DB_SSL_CA || "",
+                "base64"
+            ).toString("utf8")
         }
         : undefined
 });
+
+console.log("TLS habilitado:", usarTLS);
 
 export default pool;
