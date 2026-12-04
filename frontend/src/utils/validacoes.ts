@@ -58,24 +58,8 @@ export function validarCPF(valor: string): string {
 
     if (!cpf) return "Informe o CPF";
 
-    if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) {
-        return "CPF inválido";
-    }
-
-    for (let i = 9; i < 11; i++) {
-        let soma = 0;
-
-        for (let j = 0; j < i; j++) {
-            soma += Number(cpf[j]) * (i + 1 - j);
-        }
-
-        let digito = (soma * 10) % 11;
-
-        if (digito === 10) digito = 0;
-
-        if (digito !== Number(cpf[i])) {
-            return "CPF inválido";
-        }
+    if (cpf.length !== 11) {
+        return "O CPF deve conter 11 números";
     }
 
     return "";
